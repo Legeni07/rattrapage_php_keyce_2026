@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Journal de paie | Primes et Paie</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <main>
+        <div class="titre-page">
+            <h1>Journal de paie <span class="seulement-impression" id="periode"></span></h1>
+            <button type="button" class="bouton sans-impression" id="imprimer">Imprimer le journal</button>
+        </div>
+        <form id="filtres" class="filtres sans-impression">
+            <label>Mois <select name="mois"></select></label>
+            <label>Année <input type="number" name="annee" min="2000" max="2100"></label>
+        </form>
+        <div class="defilement"><table>
+            <thead><tr><th>Matricule</th><th>Employé</th><th class="nombre">Salaire de base</th><th class="nombre">Primes</th>
+                <th class="nombre">Brut</th><th class="nombre">Retenues</th><th class="nombre">Net à payer</th><th class="sans-impression">Bulletin</th></tr></thead>
+            <tbody id="lignes"></tbody>
+            <tfoot id="totaux"></tfoot>
+        </table></div>
+        <p class="mention">Montants en FCFA. Document pédagogique sans valeur légale.</p>
+    </main>
+    <script src="assets/js/config.js"></script>
+    <script src="assets/js/demo.js"></script>
+    <script src="assets/js/app.js"></script>
+    <script src="assets/js/journal.js"></script>
+</body>
+</html>

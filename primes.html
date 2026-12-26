@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Catalogue des primes | Primes et Paie</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <main>
+        <div class="titre-page">
+            <h1>Catalogue des primes</h1>
+            <button type="button" class="bouton" id="nouvelle-prime">Ajouter une prime</button>
+        </div>
+        <div class="defilement"><table>
+            <thead><tr><th>Code</th><th>Libellé</th><th>Mode de calcul</th><th class="nombre">Valeur</th>
+                <th>Imposable</th><th>Actions</th></tr></thead>
+            <tbody id="liste-primes"></tbody>
+        </table></div>
+    </main>
+
+    <dialog id="fenetre-prime" aria-labelledby="titre-fenetre">
+        <!-- novalidate : c'est votre code PHP qui doit contrôler les données -->
+        <form id="form-prime" novalidate>
+            <h2 id="titre-fenetre">Nouvelle prime</h2>
+            <div class="grille">
+                <label>Code * <input name="code"></label>
+                <label>Libellé * <input name="libelle" maxlength="80"></label>
+                <label>Mode de calcul * <select name="mode"><option value="unitaire">Montant par unité</option>
+                    <option value="pourcentage">Pourcentage du salaire</option><option value="heure">Heures majorées</option></select></label>
+                <label>Valeur (FCFA ou %) * <input type="number" name="valeur" min="0" step="0.01"></label>
+                <label>Imposable * <select name="imposable"><option value="1">Oui</option><option value="0">Non</option></select></label>
+            </div>
+            <div class="pied-formulaire">
+                <button type="button" class="bouton secondaire" id="annuler">Annuler</button>
+                <button type="submit" class="bouton">Enregistrer</button>
+            </div>
+        </form>
+    </dialog>
+    <script src="assets/js/config.js"></script>
+    <script src="assets/js/demo.js"></script>
+    <script src="assets/js/app.js"></script>
+    <script src="assets/js/primes.js"></script>
+</body>
+</html>

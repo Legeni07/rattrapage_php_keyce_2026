@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Attribution des primes | Primes et Paie</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <main>
+        <h1>Attribution des primes</h1>
+        <form id="filtres" class="filtres sans-impression">
+            <label>Mois <select name="mois"></select></label>
+            <label>Année <input type="number" name="annee" min="2000" max="2100"></label>
+            <span id="compteur" class="compteur" aria-live="polite"></span>
+        </form>
+        <form id="form-attribution" class="panneau" novalidate>
+            <h2>Attribuer une prime pour <span id="periode"></span></h2>
+            <div class="ligne-formulaire">
+                <label>Employé <select name="employe_id"><option value="">Choisir</option></select></label>
+                <label>Prime <select name="type_prime_id"><option value="">Choisir</option></select></label>
+                <label><span id="libelle-quantite">Quantité</span> <input type="number" name="quantite" min="0" step="0.5" value="1"></label>
+                <button type="submit" class="bouton">Attribuer</button>
+            </div>
+        </form>
+        <div class="defilement"><table>
+            <thead><tr><th>Employé</th><th>Prime</th><th class="nombre">Valeur</th><th class="nombre">Quantité</th>
+                <th class="nombre">Montant (FCFA)</th><th>Actions</th></tr></thead>
+            <tbody id="liste-attributions"></tbody>
+        </table></div>
+    </main>
+    <script src="assets/js/config.js"></script>
+    <script src="assets/js/demo.js"></script>
+    <script src="assets/js/app.js"></script>
+    <script src="assets/js/attributions.js"></script>
+</body>
+</html>

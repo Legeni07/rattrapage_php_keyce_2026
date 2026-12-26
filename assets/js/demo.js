@@ -1,0 +1,42 @@
+// Données du mode démonstration (FOURNI, NE PAS MODIFIER)
+// Ce sont les réponses attendues de l'API avec la base de test d'origine.
+const DONNEES_DEMO = {
+    session: {"id":1,"nom":"Gestionnaire de paie","email":"paie@entreprise.test"},
+    employes: [
+        {"id":4,"matricule":"EMP-0004","nom":"BELLA","prenom":"Christine","poste":"Vendeuse"},
+        {"id":1,"matricule":"EMP-0001","nom":"ESSOMBA","prenom":"Martine","poste":"Caissière principale"},
+        {"id":2,"matricule":"EMP-0002","nom":"NJOYA","prenom":"Moussa","poste":"Magasinier"},
+        {"id":5,"matricule":"EMP-0005","nom":"OUMAROU","prenom":"Aïssatou","poste":"Responsable des achats"},
+        {"id":3,"matricule":"EMP-0003","nom":"TAMO","prenom":"Rodrigue","poste":"Directeur de magasin"},
+    ],
+    types_primes: [
+        {"id":7,"code":"HS30","libelle":"Heures supplémentaires, 8 heures suivantes","mode":"heure","valeur":30,"imposable":1},
+        {"id":6,"code":"HS20","libelle":"Heures supplémentaires, 8 premières heures","mode":"heure","valeur":20,"imposable":1},
+        {"id":8,"code":"HS40","libelle":"Heures supplémentaires, au-delà de 16 heures","mode":"heure","valeur":40,"imposable":1},
+        {"id":4,"code":"LOG25","libelle":"Indemnité de logement (catégories IX à XII)","mode":"pourcentage","valeur":25,"imposable":1},
+        {"id":5,"code":"LOG40","libelle":"Indemnité de logement (travailleur déplacé)","mode":"pourcentage","valeur":40,"imposable":1},
+        {"id":2,"code":"PANIER","libelle":"Indemnité de panier (par nuit)","mode":"unitaire","valeur":3000,"imposable":0},
+        {"id":1,"code":"TRANS","libelle":"Indemnité de transport (par jour)","mode":"unitaire","valeur":1300,"imposable":0},
+        {"id":3,"code":"CAISSE","libelle":"Prime de caisse (caissier principal)","mode":"unitaire","valeur":33000,"imposable":1},
+    ],
+    attributions: [
+        {"id":8,"employe_id":4,"matricule":"EMP-0004","nom":"BELLA","prenom":"Christine","libelle":"Indemnité de transport (par jour)","mode":"unitaire","valeur":1300,"quantite":22,"montant":28600},
+        {"id":3,"employe_id":1,"matricule":"EMP-0001","nom":"ESSOMBA","prenom":"Martine","libelle":"Heures supplémentaires, 8 premières heures","mode":"heure","valeur":20,"quantite":8,"montant":11077},
+        {"id":1,"employe_id":1,"matricule":"EMP-0001","nom":"ESSOMBA","prenom":"Martine","libelle":"Indemnité de transport (par jour)","mode":"unitaire","valeur":1300,"quantite":22,"montant":28600},
+        {"id":2,"employe_id":1,"matricule":"EMP-0001","nom":"ESSOMBA","prenom":"Martine","libelle":"Prime de caisse (caissier principal)","mode":"unitaire","valeur":33000,"quantite":1,"montant":33000},
+        {"id":6,"employe_id":2,"matricule":"EMP-0002","nom":"NJOYA","prenom":"Moussa","libelle":"Heures supplémentaires, 8 heures suivantes","mode":"heure","valeur":30,"quantite":5,"montant":4500},
+        {"id":5,"employe_id":2,"matricule":"EMP-0002","nom":"NJOYA","prenom":"Moussa","libelle":"Heures supplémentaires, 8 premières heures","mode":"heure","valeur":20,"quantite":8,"montant":6646},
+        {"id":4,"employe_id":2,"matricule":"EMP-0002","nom":"NJOYA","prenom":"Moussa","libelle":"Indemnité de transport (par jour)","mode":"unitaire","valeur":1300,"quantite":20,"montant":26000},
+        {"id":10,"employe_id":5,"matricule":"EMP-0005","nom":"OUMAROU","prenom":"Aïssatou","libelle":"Indemnité de logement (travailleur déplacé)","mode":"pourcentage","valeur":40,"quantite":1,"montant":167200},
+        {"id":9,"employe_id":5,"matricule":"EMP-0005","nom":"OUMAROU","prenom":"Aïssatou","libelle":"Indemnité de transport (par jour)","mode":"unitaire","valeur":1300,"quantite":21,"montant":27300},
+        {"id":7,"employe_id":3,"matricule":"EMP-0003","nom":"TAMO","prenom":"Rodrigue","libelle":"Indemnité de logement (catégories IX à XII)","mode":"pourcentage","valeur":25,"quantite":1,"montant":183000},
+    ],
+    bulletin: [
+        {"salaire_base":200000,"prime_anciennete":24000,"primes":[{"code":"HS20","libelle":"Heures supplémentaires, 8 premières heures","mode":"heure","valeur":20,"imposable":1,"quantite":8,"montant":11077},{"code":"TRANS","libelle":"Indemnité de transport (par jour)","mode":"unitaire","valeur":1300,"imposable":0,"quantite":22,"montant":28600},{"code":"CAISSE","libelle":"Prime de caisse (caissier principal)","mode":"unitaire","valeur":33000,"imposable":1,"quantite":1,"montant":33000}],"salaire_taxable":268077,"salaire_brut":296677,"cnps":11259,"irpp":13473,"cac":1347,"credit_foncier":2681,"rav":3250,"tdl":1250,"total_retenues":33260,"salaire_net":263417,"mois":11,"annee":2026,"id":1,"matricule":"EMP-0001","nom":"ESSOMBA","prenom":"Martine","poste":"Caissière principale","date_embauche":"2020-06-10","numero_cnps":"CNPS-000101","statut":"actif"},
+        {"salaire_base":120000,"prime_anciennete":7200,"primes":[{"code":"HS30","libelle":"Heures supplémentaires, 8 heures suivantes","mode":"heure","valeur":30,"imposable":1,"quantite":5,"montant":4500},{"code":"HS20","libelle":"Heures supplémentaires, 8 premières heures","mode":"heure","valeur":20,"imposable":1,"quantite":8,"montant":6646},{"code":"TRANS","libelle":"Indemnité de transport (par jour)","mode":"unitaire","valeur":1300,"imposable":0,"quantite":20,"montant":26000}],"salaire_taxable":138346,"salaire_brut":164346,"cnps":5811,"irpp":4936,"cac":494,"credit_foncier":1383,"rav":1950,"tdl":750,"total_retenues":15324,"salaire_net":149022,"mois":11,"annee":2026,"id":2,"matricule":"EMP-0002","nom":"NJOYA","prenom":"Moussa","poste":"Magasinier","date_embauche":"2023-02-01","numero_cnps":"CNPS-000102","statut":"actif"},
+        {"salaire_base":600000,"prime_anciennete":132000,"primes":[{"code":"LOG25","libelle":"Indemnité de logement (catégories IX à XII)","mode":"pourcentage","valeur":25,"imposable":1,"quantite":1,"montant":183000}],"salaire_taxable":915000,"salaire_brut":915000,"cnps":31500,"irpp":123567,"cac":12357,"credit_foncier":9150,"rav":12350,"tdl":2500,"total_retenues":191424,"salaire_net":723576,"mois":11,"annee":2026,"id":3,"matricule":"EMP-0003","nom":"TAMO","prenom":"Rodrigue","poste":"Directeur de magasin","date_embauche":"2015-09-14","numero_cnps":"CNPS-000103","statut":"actif"},
+        {"salaire_base":70000,"prime_anciennete":0,"primes":[{"code":"TRANS","libelle":"Indemnité de transport (par jour)","mode":"unitaire","valeur":1300,"imposable":0,"quantite":22,"montant":28600}],"salaire_taxable":70000,"salaire_brut":98600,"cnps":2940,"irpp":439,"cac":44,"credit_foncier":700,"rav":750,"tdl":250,"total_retenues":5123,"salaire_net":93477,"mois":11,"annee":2026,"id":4,"matricule":"EMP-0004","nom":"BELLA","prenom":"Christine","poste":"Vendeuse","date_embauche":"2026-01-05","numero_cnps":"CNPS-000104","statut":"actif"},
+        {"salaire_base":380000,"prime_anciennete":38000,"primes":[{"code":"LOG40","libelle":"Indemnité de logement (travailleur déplacé)","mode":"pourcentage","valeur":40,"imposable":1,"quantite":1,"montant":167200},{"code":"TRANS","libelle":"Indemnité de transport (par jour)","mode":"unitaire","valeur":1300,"imposable":0,"quantite":21,"montant":27300}],"salaire_taxable":585200,"salaire_brut":612500,"cnps":24578,"irpp":52515,"cac":5252,"credit_foncier":5852,"rav":7150,"tdl":2250,"total_retenues":97597,"salaire_net":514903,"mois":11,"annee":2026,"id":5,"matricule":"EMP-0005","nom":"OUMAROU","prenom":"Aïssatou","poste":"Responsable des achats","date_embauche":"2021-11-30","numero_cnps":"CNPS-000105","statut":"actif"},
+    ],
+    journal: {"lignes":[{"employe_id":4,"matricule":"EMP-0004","nom":"BELLA","prenom":"Christine","salaire_base":70000,"total_primes":28600,"salaire_brut":98600,"total_retenues":5123,"salaire_net":93477},{"employe_id":1,"matricule":"EMP-0001","nom":"ESSOMBA","prenom":"Martine","salaire_base":200000,"total_primes":96677,"salaire_brut":296677,"total_retenues":33260,"salaire_net":263417},{"employe_id":2,"matricule":"EMP-0002","nom":"NJOYA","prenom":"Moussa","salaire_base":120000,"total_primes":44346,"salaire_brut":164346,"total_retenues":15324,"salaire_net":149022},{"employe_id":5,"matricule":"EMP-0005","nom":"OUMAROU","prenom":"Aïssatou","salaire_base":380000,"total_primes":232500,"salaire_brut":612500,"total_retenues":97597,"salaire_net":514903},{"employe_id":3,"matricule":"EMP-0003","nom":"TAMO","prenom":"Rodrigue","salaire_base":600000,"total_primes":315000,"salaire_brut":915000,"total_retenues":191424,"salaire_net":723576}],"totaux":{"salaire_base":1370000,"total_primes":717123,"salaire_brut":2087123,"total_retenues":342728,"salaire_net":1744395}},
+};
